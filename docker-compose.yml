@@ -1,0 +1,47 @@
+services:
+  node1:
+    build: .
+    command: "python src/node.py 1"
+    environment:
+      - DOCKER_ENV=true
+  node2:
+    build: .
+    command: "python src/node.py 2"
+    environment:
+      - DOCKER_ENV=true
+  node3:
+    build: .
+    command: "python src/node.py 3"
+    environment:
+      - DOCKER_ENV=true
+  node4:
+    build: .
+    command: "python src/node.py 4"
+    environment:
+      - DOCKER_ENV=true
+  node5:
+    build: .
+    command: "python src/node.py 5"
+    environment:
+      - DOCKER_ENV=true
+  adversary:
+    build: .
+    command: "python src/adversary.py"
+  client:
+    build: .
+    command: "python src/client.py"
+    depends_on:
+      - node1
+      - node2
+      - node3
+      - node4
+      - node5
+  toxiproxy:
+    image: shopify/toxiproxy
+    container_name: toxiproxy
+    ports:
+      - "8474:8474"
+      - "8662:8662"
+      - "8663:8663"
+      - "8664:8664"
+      - "8665:8665"

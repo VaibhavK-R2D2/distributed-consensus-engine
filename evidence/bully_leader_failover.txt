@@ -1,0 +1,189 @@
+*Node 1*
+(base) PS D:\distributed-consensus-engine> cd src      
+(base) PS D:\distributed-consensus-engine\src> py node.py 1
+Starting Node 1 on port 5001
+Node 1 elected as LEADER
+ * Serving Flask app 'node'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.1.14:5001
+Press CTRL+C to quit
+(base) PS D:\distributed-consensus-engine\src> 
+(base) PS D:\distributed-consensus-engine\src> 
+
+
+
+*Node 2*
+(base) PS D:\distributed-consensus-engine> cd src      
+(base) PS D:\distributed-consensus-engine\src> py node.py 2
+Starting Node 2 on port 5002
+ * Serving Flask app 'node'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.14:5002
+Press CTRL+C to quit
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:19] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:29] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:38] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:46] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:53] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:22:00] "POST /heartbeat HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:08] "GET /health HTTP/1.1" 200 -
+Leader 1 failed
+Node 2 starting BULLY election
+Node 2 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:12] "POST /heartbeat HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:12] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:13] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:14] "GET /health HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:18] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:24] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:30] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:36] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:42] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:49] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:55] "POST /heartbeat HTTP/1.1" 200 -
+
+
+
+*Node 3*
+(base) PS D:\distributed-consensus-engine> cd src      
+(base) PS D:\distributed-consensus-engine\src> py node.py 3
+Starting Node 3 on port 5003
+ * Serving Flask app 'node'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5003
+ * Running on http://192.168.1.14:5003
+Press CTRL+C to quit
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:30] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:39] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:47] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:54] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:22:01] "POST /heartbeat HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:09] "GET /health HTTP/1.1" 200 -
+Leader 1 failed
+Node 3 starting BULLY election
+Node 3 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:13] "POST /heartbeat HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:13] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:14] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:15] "GET /health HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:19] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:25] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:31] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:37] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:44] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:50] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:56] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:23:02] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:23:08] "POST /heartbeat HTTP/1.1" 200 -
+
+
+
+*Node 4*
+(base) PS D:\distributed-consensus-engine> cd src      
+(base) PS D:\distributed-consensus-engine\src> py node.py 4
+Starting Node 4 on port 5004
+ * Serving Flask app 'node'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5004
+ * Running on http://192.168.1.14:5004
+Press CTRL+C to quit
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:40] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:48] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:55] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:22:02] "POST /heartbeat HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:10] "GET /health HTTP/1.1" 200 -
+Leader 1 failed
+Node 4 starting BULLY election
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:14] "POST /heartbeat HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:14] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:15] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:16] "GET /health HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:20] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:26] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:32] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:38] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:45] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:51] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:22:57] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:23:03] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:23:09] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:23:15] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 5
+127.0.0.1 - - [07/Jun/2026 19:23:21] "POST /heartbeat HTTP/1.1" 200 -
+
+
+
+*Node 5*
+(base) PS D:\distributed-consensus-engine> cd src      
+(base) PS D:\distributed-consensus-engine\src> py node.py 5
+Starting Node 5 on port 5005
+ * Serving Flask app 'node'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.1.14:5005
+Press CTRL+C to quit
+Node 5 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:49] "POST /heartbeat HTTP/1.1" 200 -
+Node 5 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 19:21:56] "POST /heartbeat HTTP/1.1" 200 -
+Leader 1 failed
+Node 5 starting BULLY election
+127.0.0.1 - - [07/Jun/2026 19:22:11] "GET /health HTTP/1.1" 200 -
+Node 5 elected as NEW LEADER (BULLY)
+127.0.0.1 - - [07/Jun/2026 19:22:15] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:16] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 19:22:17] "GET /health HTTP/1.1" 200 -

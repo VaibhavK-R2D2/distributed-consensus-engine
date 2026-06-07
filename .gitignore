@@ -1,0 +1,11 @@
+**pycache**/
+*.pyc
+
+src/ledger_node_1.txt
+src/ledger_node_2.txt
+src/ledger_node_3.txt
+src/ledger_node_4.txt
+src/ledger_node_5.txt
+
+.venv/
+venv/

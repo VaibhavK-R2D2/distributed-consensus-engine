@@ -1,0 +1,301 @@
+*Terminal 1*
+(base) PS D:\distributed-consensus-engine> cd src             
+(base) PS D:\distributed-consensus-engine\src> py node.py 1       
+Starting Node 1 on port 5001            
+Node 1 elected as LEADER                
+ * Serving Flask app 'node'           
+ * Debug mode: off                
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.1.14:5001
+Press CTRL+C to quit
+
+PBFT STARTED FOR: ATTACK_TEST
+PREPARE QUORUM = 5
+PBFT PREPARE PHASE COMPLETE
+COMMIT QUORUM = 4
+PBFT CONSENSUS REACHED FOR ATTACK_TEST
+127.0.0.1 - - [07/Jun/2026 15:51:30] "POST /pbft HTTP/1.1" 200 -
+
+*Terminal 2*
+(base) PS D:\distributed-consensus-engine> cd src      
+(base) PS D:\distributed-consensus-engine\src> py node.py 2
+Starting Node 2 on port 5002
+ * Serving Flask app 'node'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5002
+ * Running on http://192.168.1.14:5002
+Press CTRL+C to quit
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:48:56] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:06] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:16] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:25] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:33] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:41] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:48] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:55] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:02] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:10] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:19] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:27] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:35] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:42] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:49] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:56] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:03] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:10] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received PRE-PREPARE for ATTACK_TEST
+127.0.0.1 - - [07/Jun/2026 15:51:16] "POST /pbft/preprepare HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:17] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 COMMIT transaction ATTACK_TEST
+127.0.0.1 - - [07/Jun/2026 15:51:24] "POST /pbft/commit HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:24] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:32] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:39] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:46] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:53] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:00] "POST /heartbeat HTTP/1.1" 200 -
+Node 2 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:07] "POST /heartbeat HTTP/1.1" 200 -
+
+*Terminal 3*
+(base) PS D:\distributed-consensus-engine> cd src      
+(base) PS D:\distributed-consensus-engine\src> py node.py 3       
+Starting Node 3 on port 5003
+ * Serving Flask app 'node'             
+ * Debug mode: off                    
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5003
+ * Running on http://192.168.1.14:5003
+Press CTRL+C to quit
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:17] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:26] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:34] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:42] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:49] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:56] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:03] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:11] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:20] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:28] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:36] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:43] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:50] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:57] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:04] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:11] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received PRE-PREPARE for ATTACK_TEST
+127.0.0.1 - - [07/Jun/2026 15:51:18] "POST /pbft/preprepare HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:18] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:25] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 COMMIT transaction ATTACK_TEST
+127.0.0.1 - - [07/Jun/2026 15:51:26] "POST /pbft/commit HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:33] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:40] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:47] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:54] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:01] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:08] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:15] "POST /heartbeat HTTP/1.1" 200 -
+Node 3 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:22] "POST /heartbeat HTTP/1.1" 200 -
+
+*Terminal 4*
+(base) PS D:\distributed-consensus-engine> cd src      
+(base) PS D:\distributed-consensus-engine\src> py node.py 4
+Starting Node 4 on port 5004
+ * Serving Flask app 'node'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5004
+ * Running on http://192.168.1.14:5004
+Press CTRL+C to quit
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:27] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:35] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:43] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:50] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:57] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:04] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:13] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:21] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:29] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:37] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:44] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:51] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:50:58] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:05] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:12] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:19] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received PRE-PREPARE for ATTACK_TEST
+127.0.0.1 - - [07/Jun/2026 15:51:20] "POST /pbft/preprepare HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:26] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 COMMIT transaction ATTACK_TEST
+127.0.0.1 - - [07/Jun/2026 15:51:28] "POST /pbft/commit HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:34] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:41] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:48] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:51:55] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:02] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:09] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:16] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:23] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:30] "POST /heartbeat HTTP/1.1" 200 -
+Node 4 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:52:38] "POST /heartbeat HTTP/1.1" 200 -
+
+*Terminal 5* (manually closed)
+(base) PS D:\distributed-consensus-engine> cd src      
+(base) PS D:\distributed-consensus-engine\src> py node.py 5
+Starting Node 5 on port 5005
+ * Serving Flask app 'node'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.1.14:5005
+Press CTRL+C to quit
+Node 5 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:44] "POST /heartbeat HTTP/1.1" 200 -
+Node 5 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:51] "POST /heartbeat HTTP/1.1" 200 -
+Node 5 received heartbeat from Leader 1
+127.0.0.1 - - [07/Jun/2026 15:49:58] "POST /heartbeat HTTP/1.1" 200 -
+(base) PS D:\distributed-consensus-engine\src> 
+
+*Invoke Adversary*
+(base) PS D:\distributed-consensus-engine> cd src      
+(base) PS D:\distributed-consensus-engine\src> py adversary.py
+Starting Byzantine Node
+ * Serving Flask app 'adversary'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.1.14:5005
+Press CTRL+C to quit
+127.0.0.1 - - [07/Jun/2026 15:50:38] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:50:45] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:50:52] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:50:59] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:51:06] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:51:13] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:51:20] "POST /heartbeat HTTP/1.1" 404 -
+ADVERSARY received transaction: ATTACK_TEST
+ADVERSARY sending conflicting response
+127.0.0.1 - - [07/Jun/2026 15:51:22] "POST /pbft/preprepare HTTP/1.1" 200 -
+127.0.0.1 - - [07/Jun/2026 15:51:28] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:51:30] "POST /pbft/commit HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:51:35] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:51:42] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:51:49] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:51:56] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:52:03] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:52:10] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:52:17] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:52:24] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:52:32] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:52:39] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:52:46] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:52:53] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:53:00] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:53:07] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:53:14] "POST /heartbeat HTTP/1.1" 404 -
+127.0.0.1 - - [07/Jun/2026 15:53:21] "POST /heartbeat HTTP/1.1" 404 -
+
+*Invoke PBFT*
+(base) PS D:\distributed-consensus-engine> Invoke-RestMethod `
+>>   -Method POST `
+>>   -Uri "http://localhost:5001/pbft" `
+>>   -ContentType "application/json" `
+>>   -Body '{"tx":"ATTACK_TEST"}'
+
+status       
+------       
+pbft_complete
+
+
+(base) PS D:\distributed-consensus-engine> 
+
+*Notes*
+One node behaved maliciously and did not participate correctly in the commit phase. The remaining honest nodes formed a quorum and consensus was still achieved.

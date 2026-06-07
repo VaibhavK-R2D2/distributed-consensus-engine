@@ -1,0 +1,24 @@
+(base) PS D:\distributed-consensus-engine> docker compose up -d
+[+] up 8/8
+ ✔ Container toxiproxy                                Started                                                                                     1.6s
+ ✔ Container distributed-consensus-engine-node5-1     Started                                                                                     0.9s
+ ✔ Container distributed-consensus-engine-node3-1     Started                                                                                     0.9s
+ ✔ Container distributed-consensus-engine-node1-1     Started                                                                                     0.8s
+ ✔ Container distributed-consensus-engine-node4-1     Started                                                                                     0.9s
+ ✔ Container distributed-consensus-engine-adversary-1 Started                                                                                     0.8s
+ ✔ Container distributed-consensus-engine-node2-1     Started                                                                                     0.9s
+ ✔ Container distributed-consensus-engine-client-1    Started                                                                                     0.6s
+
+What's next:
+    Filter, search, and stream logs from all your Compose services
+    in one place with Docker Desktop's Logs view. docker-desktop://dashboard/logs?appId=distributed-consensus-engine
+(base) PS D:\distributed-consensus-engine> docker ps
+CONTAINER ID   IMAGE                                    COMMAND                  CREATED          STATUS          PORTS                                                                                                          NAMES
+3ea0f425b912   shopify/toxiproxy                        "/go/bin/toxiproxy -…"   26 seconds ago   Up 25 seconds   0.0.0.0:8474->8474/tcp, [::]:8474->8474/tcp, 0.0.0.0:8662-8665->8662-8665/tcp, [::]:8662-8665->8662-8665/tcp   toxiproxy
+1ead21f28c0b   distributed-consensus-engine-node5       "python src/node.py 5"   2 hours ago      Up 25 seconds                                                                                                                  distributed-consensus-engine-node5-1
+1896b4def330   distributed-consensus-engine-adversary   "python src/adversar…"   2 hours ago      Up 25 seconds                                                                                                                  distributed-consensus-engine-adversary-1
+185343aaa3c2   distributed-consensus-engine-node4       "python src/node.py 4"   2 hours ago      Up 25 seconds                                                                                                                  distributed-consensus-engine-node4-1
+6cfac3dc7482   distributed-consensus-engine-node1       "python src/node.py 1"   2 hours ago      Up 25 seconds                                                                                                                  distributed-consensus-engine-node1-1
+20c0cd44f7b6   distributed-consensus-engine-node3       "python src/node.py 3"   2 hours ago      Up 25 seconds                                                                                                                  distributed-consensus-engine-node3-1
+a9eba89a82e6   distributed-consensus-engine-node2       "python src/node.py 2"   2 hours ago      Up 25 seconds                                                                                                                  distributed-consensus-engine-node2-1
+(base) PS D:\distributed-consensus-engine> curl -X POST http://localhost:8474/proxies \

@@ -1,0 +1,13 @@
+(base) PS D:\distributed-consensus-engine> wsl
+vaibhav@Vaibhav:/mnt/d/distributed-consensus-engine$ curl -X POST http://localhost:8474/proxies/node2_proxy/toxics \
+-H "Content-Type: application/json" \
+-d '{
+"name":"latency_test",
+"type":"latency",
+"attributes":{
+"latency":3000
+}
+}'
+{"attributes":{"latency":3000,"jitter":0},"name":"latency_test","type":"latency","stream":"downstream","toxicity":1}
+vaibhav@Vaibhav:/mnt/d/distributed-consensus-engine$ ccurl http://localhost:8474/proxies
+{"node2_proxy":{"name":"node2_proxy","listen":"[::]:8662","upstream":"node2:5002","enabled":true,"toxics":[{"attributes":{"latency":3000,"jitter":0},"name":"latency_test","type":"latency","stream":"downstream","toxicity":1}]},"node3_proxy":{"name":"node3_proxy","listen":"[::]:8663","upstream":"node3:5003","enabled":true,"toxics":[]},"node4_proxy":{"name":"node4_proxy","listen":"[::]:8664","upstream":"node4:5004","enabled":true,"toxics":[]},"node5_proxy":{"name":"node5_proxy","listen":"[::]:8665","upstream":"node5:5005","enabled":true,"toxics":[]}}vaibhav@Vaibhav:/mnt/d/distributed-consensus-engine$ 
